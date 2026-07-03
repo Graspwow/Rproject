@@ -1,0 +1,12 @@
+[mysqld]
+# 强制所有新表使用DYNAMIC行格式
+default_table_encryption=OFF
+innodb_file_format=Barracuda
+innodb_file_per_table=ON
+
+# 优化大字段存储
+innodb_log_buffer_size=64M
+innodb_strict_mode=1
+
+# 解决时区加载问题
+log_timestamps=SYSTEM

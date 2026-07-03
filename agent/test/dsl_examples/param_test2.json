@@ -1,0 +1,75 @@
+{
+  "components": {
+    "Begin": {
+      "obj": {
+        "component_name": "Begin",
+        "params": {
+          "prologue": "Hi! I can help you extract parameters from your input. Try asking something like 'I want to order 3 pizzas and 2 burgers' or 'Show me the weather in New York'."
+        }
+      },
+      "downstream": ["answer:0"],
+      "upstream": []
+    },
+    "answer:0": {
+      "obj": {
+        "component_name": "Answer",
+        "params": {}
+      },
+      "downstream": ["generate:0"],
+      "upstream": ["Begin", "paramextractor:0"]
+    },
+    "generate:0": {
+      "obj": {
+        "component_name": "Generate",
+        "params": {
+          "llm_id": "32B-Instruct-GPTQ-Int8",
+          "prompt": "Based on the user's input, generate a more detailed food order description including quantities and preferences. For example, if user says 'I want pizza', you might respond 'I would like to order 1 large pizza with extra cheese'.\n\nUser input: {input}",
+          "temperature": 0.1,
+          "max_tokens": 2048
+        }
+      },
+      "downstream": ["paramextractor:0"],
+      "upstream": ["answer:0"]
+    },
+    "paramextractor:0": {
+      "obj": {
+        "component_name": "ParamExtractor",
+        "params": {
+          "llm_id": "deepseek-chat",
+          "parameters": [
+            {
+              "key": "input",
+              "component_id": "generate:0"
+            }
+          ],
+          "variables": {
+            "food_list": {
+              "type": "array[object]",
+              "description": "The list of food items mentioned in food_type and quantity",
+              "required": true
+            },
+            "food_type": {
+              "type": "string",
+              "description": "The type of food mentioned",
+              "required": true
+            },
+            "quantity": {
+              "type": "number",
+              "description": "The quantity of items requested",
+              "required": true
+            }
+          },
+          "instruction": "Extract the food items, quantities from the user's query{input} as a object. If a parameter is not mentioned, use the default value."
+        }
+      },
+      "downstream": ["answer:0"],
+      "upstream": ["generate:0"]
+    }
+  },
+  "history": [],
+  "messages": [],
+  "path": [],
+  "reference": [],
+  "answer": [],
+  "tenant_id": "126354341346546"
+}

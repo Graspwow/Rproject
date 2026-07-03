@@ -1,0 +1,11 @@
+[
+  {
+    "extraction_class": "其他类型错误",
+    "extraction_text": "示例其他错误文本",
+    "error_group": "其他错误",
+    "error_label": "其他",
+    "explanation": "其他类型的文档错误",
+    "correction_text": "修正后的文本",
+    "description": "其他类错误"
+  }
+]

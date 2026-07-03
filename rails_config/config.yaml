@@ -1,0 +1,33 @@
+models:
+  - type: main
+    engine: vllm_openai
+    model: Qwen3-32B
+    reasoning_config:
+      remove_reasoning_traces: True
+    parameters:
+      base_url: http://135.31.65.35:10880/v1
+      api_key: sk-5aa5fdfc098954679a5b961a86c331cf
+  # - type: content_safety
+  #   engine: vllm_openai
+  #   model: Qwen3-32B
+  #   parameters:
+  #     base_url: http://135.31.65.35:10880/v1
+  #     api_key: sk-5aa5fdfc098954679a5b961a86c331cf
+  - type: content_safety
+    engine: vllm_openai
+    model: Qwen2.5-32B-Instruct-GPTQ-Int8
+    reasoning_config:
+      remove_reasoning_traces: True
+    parameters:
+      base_url: http://135.31.67.154:7001/v1
+      api_key: none
+
+rails:
+  input:
+    flows:
+      - self check input
+      # - content safety check input $model=content_safety
+  output:
+    flows:
+      - self check output
+      # - content safety check output $model=content_safety

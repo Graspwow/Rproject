@@ -1,0 +1,126 @@
+{
+  "components": {
+    "Begin": {
+      "obj": {
+        "component_name": "Begin",
+        "params": {
+          "prologue": "您好！我可以帮您从合同文本中提取关键信息。请输入合同内容，我会自动识别合同名称、金额、工期等重要信息。"
+        }
+      },
+      "downstream": ["answer:0"],
+      "upstream": []
+    },
+    "answer:0": {
+      "obj": {
+        "component_name": "Answer",
+        "params": {}
+      },
+      "downstream": ["paramextractor:0"],
+      "upstream": ["Begin"]
+    },
+    "paramextractor:0": {
+      "obj": {
+        "component_name": "ParamExtractor",
+        "params": {
+          "llm_id": "32B-Instruct-GPTQ-Int8",
+          "variables": {
+            "合同编号": {
+              "type": "string",
+              "description": "合同的唯一标识号，通常以字母和数字组合形式出现",
+              "required": true
+            },
+            "合同名称": {
+              "type": "string",
+              "description": "合同的完整标题",
+              "required": true
+            },
+            "合同金额": {
+              "type": "string",
+              "description": "合同总金额，单位为元，包含大写人民币金额和小写数字金额两种形式，大写人民币如壹佰肆拾陆万柒仟玖佰贰 拾肆元壹角叁分",
+              "required": true
+            },
+            "建设单位": {
+              "type": "string",
+              "description": "甲方名称，即项目的建设方或发包方",
+              "required": true
+            },
+            "承建单位": {
+              "type": "string",
+              "description": "乙方名称，即项目的承建方或承包方",
+              "required": true
+            },
+            "项目名称": {
+              "type": "string",
+              "description": "本合同所涉及的具体项目名称",
+              "required": true
+            },
+            "项目工期": {
+              "type": "string",
+              "description": "项目的计划工期，包括开始和结束时间",
+              "required": true
+            },
+            "系统名称": {
+              "type": "string",
+              "description": "项目中涉及的信息系统或软件系统名称",
+              "required": false
+            },
+            "服务内容": {
+              "type": "string",
+              "description": "合同约定的具体服务或工作内容",
+              "required": true
+            },
+            "项目目标": {
+              "type": "array[string]",
+              "description": "项目预期达到的具体目标或成果",
+              "required": false
+            },
+            "项目内容": {
+              "type": "array[string]",
+              "description": "项目的具体实施内容和范围",
+              "required": true
+            }
+          },
+          "instruction": "请仔细分析输入的合同文本，提取所有关键信息。注意：\n1. 金额必须提取数字(同时包含大写人民币)\n2. 日期和工期要包含具体的时间信息\n3. 如果某项信息未在文本中明确提及，请返回空值\n4. 项目内容应以数组形式返回多个条目"
+        }
+      },
+      "downstream": ["answer:0"],
+      "upstream": ["answer:0"]
+    }
+  },
+  "graph1": {
+    "nodes": [
+      {
+        "id": "Begin",
+        "data": {
+          "name": "开始"
+        }
+      },
+      {
+        "id": "paramextractor:0",
+        "data": {
+          "name": "paramextractor:0"
+        }
+      },
+      {
+        "id": "answer:0",
+        "data": {
+          "name": "Answer"
+        }
+      }
+    ]
+  },
+  "history": [],
+  "messages": [{
+    "role": "user",
+    "content": "请从合同文本中提取合同编号、合同名称、合同金额、建设单位、承建单位、项目名称、项目工期、系统名称、服务内容、项目目标、项目内容等关键信息。"
+  }],
+  "path": [[
+            "Begin"
+        ],
+        [
+            "answer:0"
+        ]],
+  "reference": [],
+  "answer": [],
+  "tenant_id": "126354341346546"
+}

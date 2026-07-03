@@ -1,0 +1,11 @@
+[
+  {
+    "extraction_class": "公文格式不规范",
+    "extraction_text": "示例格式错误文本",
+    "error_group": "格式错误",
+    "error_label": "格式规范",
+    "explanation": "公文格式不符合规范要求",
+    "correction_text": "修正后的格式",
+    "description": "格式规范类错误"
+  }
+]

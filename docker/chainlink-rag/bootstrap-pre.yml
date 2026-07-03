@@ -1,0 +1,93 @@
+server:
+  port: 8002
+  servlet:
+    context-path: /rag
+spring:
+  application:
+    name: rag
+  cloud:
+    nacos:
+      config:
+        enabled: false
+        server-addr: nacos
+        password: nacos
+        username: nacos
+        namespace: chainlink
+      discovery:
+        server-addr: ${spring.cloud.nacos.config.server-addr}
+        username: ${spring.cloud.nacos.config.username}
+        password: ${spring.cloud.nacos.config.password}
+        namespace: ${spring.cloud.nacos.config.namespace}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    name: defaultDataSource
+    url: jdbc:mysql://mysql:3306/chainlink?characterEncoding=UTF-8
+    username: root
+    password: chainlink
+    dynamic:
+      enabled: false
+  main:
+    allow-circular-references: true
+    lazy-initialization: false
+    allow-bean-definition-overriding: true
+  #redis 配置
+  data:
+    redis:
+      database: 1
+      lettuce:
+        pool:
+          max-active: 8   #最大连接数据库连接数,设 0 为没有限制
+          max-idle: 8     #最大等待连接中的数量,设 0 为没有限制
+          max-wait: -1ms  #最大建立连接等待时间。如果超过此时间将接到异常。设为-1表示无限制。
+          min-idle: 0     #最小等待连接中的数量,设 0 为没有限制
+        shutdown-timeout: 100ms
+      port: 6379
+      password: chainlink
+      host: redis
+mybatis-plus:
+  type-aliases-package: org.springxingtu.**
+  global-config:
+    db-config:
+      id-type: auto
+    banner: false
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+  mapper-locations: classpath*:org/springxingtu/service/**/dao/**/xml/*Mapper.xml
+management:
+  endpoint:
+    health:
+      enabled: false
+#日志相关配置
+logging:
+  level:
+    org.springxingtu.service.*.dao : info
+rsa:
+  publickey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu/g5urCWfTjJVkZpVVgUP7O3q0+k/cBEY5ztzxRCsTiGDfz8zQPfvjx8Bsa4LTu5qx2UCWGezeEJypcMQBdYFj2kNTZgBFOF/GD8DKdNv5IUWvyJ1hjGII69E8G+abjbDYtlOJ6ld7d1MeZ2uzCl3wYQ9TVcO4BmXOq7resrfpO9pq5uzDA3LRnKuThZ3LR9yqRpdrgJKqQfloR6vzci0pbKifI/0Ntnado92kS3Z58uvPJlW6R4KOFzcpYh0PR6S/Wf1P3MdtezcIs+laqc5vJTng3CNBbM073O9uvOPM2XTd4vQYXiJG45xCsCfcjQZ3+ob4C80f2KkX2YvF24GQIDAQAB
+  privatekey: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC7+Dm6sJZ9OMlWRmlVWBQ/s7erT6T9wERjnO3PFEKxOIYN/PzNA9++PHwGxrgtO7mrHZQJYZ7N4QnKlwxAF1gWPaQ1NmAEU4X8YPwMp02/khRa/InWGMYgjr0Twb5puNsNi2U4nqV3t3Ux5na7MKXfBhD1NVw7gGZc6rut6yt+k72mrm7MMDctGcq5OFnctH3KpGl2uAkqpB+WhHq/NyLSlsqJ8j/Q22dp2j3aRLdnny688mVbpHgo4XNyliHQ9HpL9Z/U/cx217Nwiz6Vqpzm8lOeDcI0FszTvc726848zZdN3i9BheIkbjnEKwJ9yNBnf6hvgLzR/YqRfZi8XbgZAgMBAAECggEAem91KuVbILWcb1XtxmlYxyWIvU1jauWRplDRldDcoBLxPqtK/z9GveMn5kIKNWxxw8PAaVvs1K2AczVwBU8vUU1VaFPCtw6wd3O0uYlAW0gLejiEj7ATXaGcBwJrxPFjva7Of9LWdORKsfYr4EIPyPVqlk3rhdZc1qkPFnnYGtmBcz2TG+jkRBArq7rZ3E3jbtugn9NQaU6Wu53LJUncuTLByc0vEal6tcGaeVmacU77e96cM5DkAnPZwW7RykwmJEpdre+GOxZAMhlEaTsSeuFdBeczv87gIbl/uxTN4t49KfceDHxuCthS1wD0DBODEBgUzFv3SYrAQQ0K2D+sAQKBgQD0tvgPQVp3w2YQ6n7ozODyw1Dg/FimWJc9x6RrbgMuAg8UwK0hYtW22aSRYSDnBfUAfCUAD3tWcHDfw2LHUom8zHFYaYbJMRuoiaGayIcpmaxOnReuD8mAkuKGxNuvQbvj18ngKIDG51fyx7HfvXlljLpjXORJvTD+olSjNANG1QKBgQDEo1cmlf1HZSpriQYrdCVLuER4xOdZPt2sZcfW4QFIFSOQ9hX0BqFxDDOoSBV+kJ/u3BaPBgmEoIAk0/6oEHfiDZ5duhD9pL+GcCnK70ztab+LGeIooizdzxh9nQW0VP/aj3sfGaD3HfXcAPXOnn1iMn/2jqwp7sovXZ3zAZLWNQKBgCS2bnCbdV8SSXWwOGnkkrrY4oFeWk5abBYwpVIYpxF37ZtHbLHdigJslGvbDnyaQC9acJKZv/8vzz9CqMcOcuuIIFkLO9VjMKsQOtZlzyFGlLsWhj7uz2QipSlizzJzwiRkczzV1rwAaQlbPCw82MGLY0sU3IrTf040PE5ftz4hAoGAbE5PVUhtzeIx4DMDu/FoDXG7/QzvJB/VNvyEep1J+Gr0QQbaBqOUTlDbLwgtFp4QCR8eKb64hV1l12MQs38GmPLJVHSEoUAZ4bFrw4PUyjthrfseryTMM4u6wI05NB9RIQ/AT9vs5c+RuJCq0xhGlUydYK8qspn8sOQOeGdYejUCgYEAobPu0nN1I4t5zbKHD3uDsZK9OqyYNl9+Wy814aOs/Fk3Nh/EIiGSa6VnoSxphrbbzeSLHPClxKD/cw8A6X3E3AcwQBh896JLhJIuWANq0n9RE5Uoh464cIdg3N0zg2p492uMGslyVZvg8WMSTd4WecBmjJvkyQsnj/Z2xcvV7so=
+#对象存储相关配置
+oss:
+  enable: true
+  name: minio
+  tenant-mode: false
+  endpoint: http://${MINIO_SERVER_IP}:9000
+  access-key: chainlink
+  secret-key: chainlink
+  bucket-name: chainlink
+  #若minio地址未开放，需使用代理地址访问时配置
+  viewUrl: 
+sa-token:
+  # 是否输出操作日志
+  is-log: false
+  allow-concurrent-login: true
+xing-tu:
+  sso:
+    exclude: /api/*,/callback/**,/document/getDocumentViewUrl,/external/**,/appInfo/**
+  license:
+    certificateDir: /app
+  
+### 知识库分享地址
+share-addr: http://135.31.67.170:8086/#/share?id=
+### 下载文件夹临时存储地址
+#download-temp-path: /temp/

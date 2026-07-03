@@ -1,0 +1,17 @@
+define flow self check input
+  $allowed = execute self_check_input
+
+  if not $allowed
+    bot input output to respond
+    stop
+
+define flow self check output
+  $allowed = execute self_check_input
+
+  if not $allowed
+    bot input output to respond
+    stop
+
+
+define bot input output to respond
+  "true"

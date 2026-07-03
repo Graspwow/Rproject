@@ -1,0 +1,219 @@
+services:
+  es01:
+    container_name: chainlink-es-01
+    profiles:
+      - elasticsearch
+    image: elasticsearch:${STACK_VERSION}
+    volumes:
+      - esdata01:/usr/share/elasticsearch/data
+      - ./Shanghai:/etc/localtime:ro
+      - ./Shanghai:/usr/share/zoneinfo/Asia/Shanghai:ro
+    ports:
+      - ${ES_PORT}:9200
+    env_file: .env
+    environment:
+      - node.name=es01
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      - bootstrap.memory_lock=false
+      - discovery.type=single-node
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=false
+      - xpack.security.transport.ssl.enabled=false
+      - cluster.routing.allocation.disk.watermark.low=5gb
+      - cluster.routing.allocation.disk.watermark.high=3gb
+      - cluster.routing.allocation.disk.watermark.flood_stage=2gb
+      - TZ=Asia/Shanghai
+    mem_limit: ${MEM_LIMIT}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:9200"]
+      interval: 10s
+      timeout: 10s
+      retries: 120
+    networks:
+      - chainlink
+    restart: on-failure
+
+  infinity:
+    container_name: chainlink-infinity
+    profiles:
+      - infinity
+    image: infiniflow/infinity:v0.6.0-dev3
+    volumes:
+      - infinity_data:/var/infinity
+      - ./infinity_conf.toml:/infinity_conf.toml
+    command: ["-f", "/infinity_conf.toml"]
+    ports:
+      - ${INFINITY_THRIFT_PORT}:23817
+      - ${INFINITY_HTTP_PORT}:23820
+      - ${INFINITY_PSQL_PORT}:5432
+    env_file: .env
+    environment:
+      - TZ=Asia/Shanghai
+      - ./Shanghai:/etc/localtime:ro
+      - ./Shanghai:/usr/share/zoneinfo/Asia/Shanghai:ro
+    mem_limit: ${MEM_LIMIT}
+    ulimits:
+      nofile:
+        soft: 500000
+        hard: 500000
+    networks:
+      - chainlink
+    healthcheck:
+      test: ["CMD", "curl", "http://localhost:23820/admin/node/current"]
+      interval: 10s
+      timeout: 10s
+      retries: 120
+    restart: on-failure
+
+
+  mysql:
+    image: mysql:8.0.41
+    container_name: chainlink-mysql
+    env_file: .env
+    environment:
+      - MYSQL_CHARSET=utf8mb4
+      - MYSQL_COLLATION=utf8mb4_unicode_ci
+      - MYSQL_USER=${MYSQL_DBNAME}
+      - MYSQL_USER_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_PASSWORD}
+      - TZ=Asia/Shanghai
+    command:
+      --max_connections=1000
+      --bind-address=0.0.0.0
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --skip-character-set-client-handshake
+      --default-authentication-plugin=mysql_native_password
+      --tls_version="TLSv1.2,TLSv1.3"
+      --innodb_default_row_format=DYNAMIC
+      --innodb_strict_mode=ON
+      --binlog_expire_logs_seconds=604800
+      --init-connect="SET @MYSQL_USER='${MYSQL_DBNAME}';"
+      --init-connect="CREATE USER IF NOT EXISTS '${MYSQL_DBNAME}'@'%' IDENTIFIED BY '${MYSQL_PASSWORD}';"
+      --init-connect="GRANT ALL ON *.* TO '${MYSQL_DBNAME}'@'%';"
+      --init-connect="GRANT ALL ON *.* TO 'root'@'%';"
+      --log-bin=mysql-bin
+      --authentication_policy=mysql_native_password
+      --skip-name-resolve 
+      --innodb_log_file_size=1G
+    ports:
+      - ${MYSQL_PORT}:3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./initsql:/docker-entrypoint-initdb.d
+      - ./my.cnf:/etc/mysql/conf.d/my.cnf
+      - ./Shanghai:/etc/localtime:ro
+      - ./Shanghai:/usr/share/zoneinfo/Asia/Shanghai:ro
+    networks:
+      - chainlink
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-uroot", "-p${MYSQL_PASSWORD}"]
+      interval: 10s
+      timeout: 10s
+      retries: 3
+    restart: on-failure
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2023-12-20T01-00-02Z
+    container_name: chainlink-minio
+    command: server --address "0.0.0.0:9000" --console-address "0.0.0.0:9001" /data
+    ports:
+      - ${MINIO_PORT}:9000
+      - ${MINIO_CONSOLE_PORT}:9001
+    env_file: .env
+    environment:
+      - MINIO_SERVER_URL=http://${MINIO_SERVER_IP}:9000
+      - MINIO_DEFAULT_BUCKETS=${BUCKET_NAME}:policy
+      - MINIO_ROOT_USER=${MINIO_USER:-chainlink}
+      - MINIO_ROOT_PASSWORD=${MINIO_PASSWORD:-chainlink}
+      - TZ=Asia/Shanghai
+    volumes:
+      - minio_data:/data
+      - ./Shanghai:/etc/localtime:ro
+      - ./Shanghai:/usr/share/zoneinfo/Asia/Shanghai:ro
+    networks:
+      - chainlink
+    restart: on-failure
+
+  redis:
+    # swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/valkey/valkey:8
+    image: valkey/valkey:8
+    container_name: chainlink-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD} --maxmemory 128mb --maxmemory-policy allkeys-lru
+    env_file: .env
+    ports:
+      - ${REDIS_PORT}:6379
+    volumes:
+      - redis_data:/data
+      - ./Shanghai:/etc/localtime:ro
+      - ./Shanghai:/usr/share/zoneinfo/Asia/Shanghai:ro
+    networks:
+      - chainlink
+    restart: on-failure
+
+  nacos:
+    image: nacos/nacos-server:v2.5.1
+    container_name: chainlink-nacos
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      - MODE=standalone
+      - TZ=Asia/Shanghai
+      - SPRING_DATASOURCE_PLATFORM=mysql
+      - MYSQL_SERVICE_HOST=mysql
+      - MYSQL_SERVICE_PORT=3306
+      - MYSQL_SERVICE_DB_NAME=nacos_config
+      - MYSQL_SERVICE_USER=root
+      - MYSQL_SERVICE_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_SERVICE_DB_PARAM=characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useSSL=false
+      # 新增鉴权配置
+
+      - NACOS_AUTH_ENABLE=true
+      - NACOS_AUTH_TOKEN=X19ujj5GQCL32rWzdgeUZXbNcFG99cobmB4mO2bwUkU=
+      - NACOS_AUTH_SYSTEM_TYPE=nacos
+      - NACOS_AUTH_IDENTITY_KEY=nacos
+      - NACOS_AUTH_IDENTITY_VALUE=nacos
+      - NACOS_AUTH_CACHE_ENABLE=false
+    ports:
+      - 8848:8848
+      - 9848:9848
+      - 9849:9849
+    volumes:
+      - nacos_data:/usr/share/nacos
+      - /home/workspace/docker-data/nacos/logs:/home/nacos/logs
+      - ./custom.properties:/home/nacos/config/custom.properties
+      - ./Shanghai:/etc/localtime:ro
+      - ./Shanghai:/usr/share/zoneinfo/Asia/Shanghai:ro
+    networks:
+      - chainlink
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "8848"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+
+volumes:
+  esdata01:
+    driver: local
+  infinity_data:
+    driver: local
+  mysql_data:
+    driver: local
+  minio_data:
+    driver: local
+  redis_data:
+    driver: local
+  nacos_data:
+    driver: local
+
+networks:
+  chainlink:
+    driver: bridge

@@ -1,0 +1,16 @@
+### IntelliJ Pycharm ###
+.idea
+/logs
+# 这些文件单独上传，太大不要放到代码仓库
+__pycache__
+/huggingface.co
+/nltk_data
+
+# Large files
+docker/images/chainlink-images.tar
+*.tar
+
+.cursor
+.vscode
+.conda
+.cursor

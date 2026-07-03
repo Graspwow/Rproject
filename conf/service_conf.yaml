@@ -1,0 +1,165 @@
+ragflow:
+  server_name: xingtu-rag
+  host: 0.0.0.0
+  http_port: 9384
+  model_dir: huggingface.co # 模型地址,相对于项目地址
+minio:
+  user: 'minio'
+  password: 'minIO@2021#$'
+  host: '135.0.123.85:8004'
+es:
+  hosts: 'http://172.31.6.4:9200'
+  username: 'elastic'
+  password: 'ZP5B4B_4ypGqKY-oQK8X'
+# 开发redis,缓存，redis分布式锁
+redis:
+  db: 14
+  password: 'Redis@0524#$'
+  host: '135.0.123.83:6379'
+# nacos 配置
+nacos:
+  host: '135.0.123.124:8848'
+  namespace: 'tangzhangyong'
+  username: 'nacos'
+  password: 'xingtuRag@135246'
+
+sso:
+  enabled: true
+  # type: interface # inferface:接口 redis:直连redis
+  # url: 'Xt-Token:login:token:' # 示例
+
+
+# 解析器配置
+java_server:
+ # domain: "http://172.168.60.52:8066" # 本地Java服务地址
+  #domain: "http://135.31.66.66:8097" # 同网段的Java服务
+#  domain: "http://135.0.123.125:8099"
+  domain: 'http://135.0.123.125:8066' # 解析任务的并行度
+#  domain:  'http://135.31.67.157:8088'
+  paser:
+    task_parallel: 8 # 解析任务的并行度
+    callback:
+      # 开发地址
+      requests:
+        task_url: '/rag/callback/getDocumentTask'
+        task_detail_url: '/rag/callback/getTaskById'
+        task_process_url: '/rag/callback/taskProcess'
+        task_confirm_url: '/rag/callback/confirm'
+  dialog:
+    model_url: '/rag/api/queryLLM'
+    knowledge_url: '/rag/api/queryKnowledgeByIds'
+    query_dsl_url: /rag/api/queryDslByAppIdAndConvId
+    update_dsl_url: /rag/api/updateDslByConversionId
+  file_conf:
+    upload_url: /km/file/sysFile/uploadNew
+
+  # 公文接口配置
+  official_doc:
+    doc_info_url: /rag/od/documentInfo/get
+    plan_url:  /rag/proofreadPlan/get
+
+# 服务器监控插入数据库配置
+server_monitor:
+  host: '135.0.123.80'
+  port: '3306'
+  user: 'user08'
+  password: 'User0804191446'
+  db: 'xingtu_rag_dev'
+  db_table: 'mon_monitor_gpu'
+  collect_interval: 30
+
+tts_model:
+  base_url: http://172.31.6.4:7182
+  uri: /v2/audio/speech
+
+llm_model:
+  default_model: qwen3-235b-a22b-instruct-2507
+
+license:
+  mac: '02:00:00:00:00:00'
+  date: 20251102
+#  file_path: /home/liyingpeng/project/xingtu-rag-lyp/conf/License.dat
+  file_path: ./conf/License.dat
+
+# Langfuse 监控配置
+langfuse:
+  enabled: false
+  public_key: "sk-lf-4e7c3223-aea1-48ac-9a48-9401d2dcc0bb"
+  secret_key: "sk-lf-4e7c3223-aea1-48ac-9a48-9401d2dcc0bb"
+  host: "http://172.31.6.3:3000"
+  project_name: "chainlink-core"
+  trace_name: "core-monitor"
+  safety_enabled: true
+  performance_monitoring: true
+  error_tracking: true
+  canvas_level_monitoring: true
+  component_level_monitoring: true
+
+# 安全围栏配置
+safety:
+  enabled: false
+  keywords_file_path: "rag/monitoring/keywords.txt"
+  sensitive_topics:
+    - "财务信息"
+    - "个人隐私"
+    - "医疗建议"
+    - "非法活动"
+    - "政治敏感"
+    - "暴力内容"
+  max_retry: 3
+  rejection_response: "抱歉，这个问题涉及敏感信息，我无法提供"
+  safety_prompt: "你是一个安全助手，请避免提供任何关于{topics}的信息。"
+  input_validation: true
+  output_validation: true
+  safety_intercepted: true
+
+# 公文图片配置
+docx_format_img:
+  red_line: "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/img/red_line.png"
+  gray_line1: "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/img/gray_line1.png"
+  gray_line2: "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/img/gray_line2.png"
+
+# 公文模板配置
+# 模板JSON映射配置
+template_json_mapping:
+  "1956268487756247040": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/command.json"
+  "1956276546843009024": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/motion.json"
+  "1956267231990104064": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/bulletin.json"
+  "1956267903628156928": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/summary.json"
+  "1956267326718369792": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/notice.json"
+  "1956269239417454592": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/notify.json"
+  "1956276682272915456": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/opption.json"
+  "1956269427469168640": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/inform.json"
+  "1956269065202946048": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/report.json"
+  "1956264862376095744": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/review.json"
+  "1956268905060147200": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/instruction.json"
+  "1956268692186697728": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/approval.json"
+  "1956268241307410432": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/resolution.json"
+  "1956268100986920960": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/decision.json"
+  "1956267658047414272": "/home/liyingpeng/project/xingtu-rag-py-main-pre/deepdoc/format/json_schema/letter.json"
+
+# 校对模型配置
+text_check_llm:
+  check_model: "qwen3-next-awq"
+  api_key: "sk-5aa5fdfc098954679a5b961a86c331c"
+  base_url: "http://172.31.6.3:10080/v1"
+  
+  # check_model: "qwen3-235b-a22b-instruct-2507"
+  # api_key: "sk-50f57d33802746219ddb4b64e535cac7"
+  # base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+# 机要局对接
+jyj:
+  enable: false
+  use_gateway: false
+  test_userId: "60a974aa-2272-478d-b4e9-69b6f749dd5c"
+  base_url: "https://****/"
+  llm_monitor:
+    llm_url: "https://****/dx/v1"
+#    base_url: "http://172.31.6.3:10080/v1"
+    app_id: "e4b71ed1-aa13-411d-98fe-bcc829e45324"
+    secret_key: "aee2ef50d62d51a539514adf912e6c5ae3fc3145f2fd6b7aec00871ca73fdabd"
+  kb_monitor:
+    api_url: "https://****/api/v1/kbpolicy"
+    app_id: "4332a923-1db5-41ce-9027-9e2e9018588b"
+    secret_key: "ed483bf1d8f827e987b91fbe789250a5911a28fd7566fdba710006e2cf57053c"

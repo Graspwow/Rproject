@@ -1,0 +1,12 @@
+[
+  {
+    "llm_factory": "Tongyi-Qianwen",
+    "llm_name": "qwen-turbo",
+    "tags": "LLM,CHAT,8K",
+    "max_tokens": 8191,
+    "model_type": "chat",
+    "api_key": "sk-e2da2f1d2ae44f72a826683e29f7f712",
+    "api_base": "",
+    "use_tokens": 8191
+  }
+]

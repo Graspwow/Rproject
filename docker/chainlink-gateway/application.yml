@@ -1,0 +1,60 @@
+server:
+  port: 8088
+spring:
+  application:
+    name: xingtu-gateway
+  #redis 配置
+  data:
+    redis:
+      database: 1
+      lettuce:
+        pool:
+          max-active: 8   #最大连接数据库连接数,设 0 为没有限制
+          max-idle: 8     #最大等待连接中的数量,设 0 为没有限制
+          max-wait: -1ms  #最大建立连接等待时间。如果超过此时间将接到异常。设为-1表示无限制。
+          min-idle: 0     #最小等待连接中的数量,设 0 为没有限制
+        shutdown-timeout: 100ms
+      port: 6379
+      password: chainlink
+      host: 'redis'
+  cloud:
+    nacos:
+      config:
+        enabled: false
+        server-addr: nacos
+        password: nacos
+        username: nacos
+        namespace: chainlink
+      discovery:
+        server-addr: ${spring.cloud.nacos.config.server-addr}
+        username: ${spring.cloud.nacos.config.username}
+        password: ${spring.cloud.nacos.config.password}
+        namespace: ${spring.cloud.nacos.config.namespace}
+    gateway:
+      httpclient:
+        max-header-size: 65535
+      # 全局的跨域处理
+      globalcors:
+        add-to-simple-url-handler-mapping: true # 解决options请求被拦截问题
+      discovery:
+        locator:
+          enabled: false #开启网关自动映射处理逻辑 http://gatewayip:port/微服务名称
+          lower-case-service-id: true #开启服务名称小写转换
+      #如果启用nacos或者数据库配置请删除一下配置
+      routes:
+        - id: km
+          uri: lb://km
+          predicates:
+            - Path=/km/**,/ws/**
+        - id: demo
+          uri: lb://rag
+          predicates:
+            - Path=/rag/**
+        - id: chainlink-rag
+          uri: lb://chainlink-rag
+          predicates:
+            - Path=/v1/**
+# 配置日志级别，方别调试
+logging:
+  level:
+    root: info

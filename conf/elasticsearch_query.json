@@ -1,0 +1,80 @@
+// 测试入参
+{
+  "conversation_id": "7a11b98d93cd47c6a453639428d86ae7",
+  "messages": [
+    {
+      "content": "你好！ 我是你的助理，有什么可以帮到你的吗？",
+      "role": "assistant",
+      "id": "e6928701-8dd2-432e-aadd-e96fd0c1c808"
+    },
+    {
+      "id": "400de8e6-861a-40aa-8747-1929bd6cbd0d",
+      "content": "Redis相关命令",
+      "role": "user"
+    }
+  ],
+  "dialog": {
+    "llm_id": "qwen-turbo___OpenAI-API",
+    "llm_type": "chat",
+    "prompt_config": {
+      "empty_response": "\u6ca1\u6709\u4efb\u4f55\u4fe1\u606f",
+      "prologue": "\u4f60\u597d\uff01 \u6211\u662f\u4f60\u7684\u52a9\u7406\uff0c\u6709\u4ec0\u4e48\u53ef\u4ee5\u5e2e\u5230\u4f60\u7684\u5417\uff1f",
+      "quote": true,
+      "tts": false,
+      "system": "\u4f60\u662f\u4e00\u4e2a\u667a\u80fd\u52a9\u624b\uff0c\u8bf7\u603b\u7ed3\u77e5\u8bc6\u5e93\u7684\u5185\u5bb9\u6765\u56de\u7b54\u95ee\u9898\uff0c\u8bf7\u5217\u4e3e\u77e5\u8bc6\u5e93\u4e2d\u7684\u6570\u636e\u8be6\u7ec6\u56de\u7b54\u3002\u5f53\u6240\u6709\u77e5\u8bc6\u5e93\u5185\u5bb9\u90fd\u4e0e\u95ee\u9898\u65e0\u5173\u65f6\uff0c\u4f60\u7684\u56de\u7b54\u5fc5\u987b\u5305\u62ec\u201c\u77e5\u8bc6\u5e93\u4e2d\u672a\u627e\u5230\u60a8\u8981\u7684\u7b54\u6848\uff01\u201d\u8fd9\u53e5\u8bdd\u3002\u56de\u7b54\u9700\u8981\u8003\u8651\u804a\u5929\u5386\u53f2\u3002\n        \u4ee5\u4e0b\u662f\u77e5\u8bc6\u5e93\uff1a\n        {knowledge}\n        \u4ee5\u4e0a\u662f\u77e5\u8bc6\u5e93\u3002",
+      "refine_multiturn": true,
+      "parameters": [
+        {
+          "key": "knowledge",
+          "optional": true
+        }
+      ]
+    },
+    "top_n": 8,
+    "top_k": 1024,
+    "language": "Chinese",
+    "kb_ids": [
+      "1252e0a69ce011ef8de80242ac160002"
+    ],
+    "similarity_threshold": 0.8,
+    "vector_similarity_weight": 0.8,
+    "llm_setting": {
+      "temperature": 0.1,
+      "top_p": 0.3,
+      "presence_penalty": 0.4,
+      "frequency_penalty": 0.7,
+      "max_tokens": 512
+    },
+    "do_refer": 1
+  },
+  "knowledgebase": [
+    {
+      "embd_id": "BAAI/bge-large-zh-v1.5",
+      "parser_id": "qa",
+      "es_index": "0a5e969c9ce011efa3a50242ac160002"
+    }
+  ],
+  "user_model": [
+    {
+      "llm_id": "qwen-turbo___OpenAI-API",
+      "model_type": "chat",
+      "api_key": "sk-627fdbb1b73c401baa3af6c057c6e6e4",
+      "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "used_tokens": 0,
+      "llm_factory": "OpenAI-API-Compatible"
+    },
+    {
+      "llm_id": "BAAI/bge-large-zh-v1.5",
+      "model_type": "embedding",
+      "used_tokens": 1024,
+      "llm_factory": "BAAI"
+    }
+  ]
+}
+
+
+
+// 测试出参
+data:{"code": 0, "msg": "", "data": {"answer": "知识库中未找到您要的答案！但是通常Redis支持很多命令，例如`SET`, `GET`, `DEL`, `EXISTS`, `INCR`, `DECR`, `LPUSH`, `RPUSH`, `LPOP`, `RPOP`, `HSET`, `HGET`, `SADD`, `SMEMBERS`, `ZADD`, `ZRANGE`等。这些命令覆盖了字符串、列表、集合、哈希和有序集合等数据类型的操作。如果您需要特定的命令信息，请", "reference": {}, "audio_binary": null, "id": "400de8e6-861a-40aa-8747-1929bd6cbd0d"}}
+data:{"code": 0, "msg": "", "data": {"answer": "147", "reference": {"total": 26, "chunks": [{"chunk_id": "6229285e45b6035249c487c3d3bfb6ea", "content_ltks": "redi相关命令\n stralgo ", "content_with_weight": "问题：Redis相关命令\nSTRALGO\t回答：", "doc_id": "761018c09ce011ef9e060242ac160002", "docnm_kwd": "reids学习.docx", "kb_id": "1252e0a69ce011ef8de80242ac160002", "important_kwd": [], "img_id": "", "similarity": 0.8018635028870217, "vector_similarity": 0.7523293786087771, "term_similarity": 1.0, "positions": [""]}], "doc_aggs": [{"doc_name": "reids学习.docx", "doc_id": "761018c09ce011ef9e060242ac160002", "count": 1}]}, "prompt": "你是一个智能助手，请总结知识库的内容来回答问题，请列举知识库中的数据详细回答。当所有知识库内容都与问题无关时，你的回答必须包括“知识库中未找到您要的答案！”这句话。回答需要考虑聊天历史。\n        以下是知识库：\n        问题：Redis相关命令\nSTRALGO\t回答：\n        以上是\n\n### Query:\nRedis相关命令\n\n### Elapsed\n  - Retrieval: 5011.3 ms\n  - LLM: 7176.3 ms", "id": "400de8e6-861a-40aa-8747-1929bd6cbd0d"}}
+data:{"code": 200, "msg": "", "data": true}

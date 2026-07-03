@@ -1,0 +1,142 @@
+{
+    "id": null,
+    "userId": "0",
+    "companyId": "0",
+    "name": "报告",
+    "formatType": 1,
+    "content": "<body xmlns=\"http://www.w3.org/1999/xhtml\"><div><br /><br /></div><div class=\"main-title\" style=\"font-family: 小标宋; font-size: 22pt; text-align: center; font-weight: normal; font-style: normal; line-height: 28pt; text-decoration: normal;; display: block\"><span>主体部分标题</span></div><div><br /></div></body><body xmlns=\"http://www.w3.org/1999/xhtml\"><div class=\"sub-title-one\" style=\"&#10;        font-family: 黑体;&#10;        font-size: 16pt;&#10;        text-indent: 2em;&#10;        text-align: left;&#10;        font-weight: normal;&#10;        font-style: italic;&#10;        line-height: 28pt;&#10;        text-decoration: normal;&#10;      ; display: block\" data-mce-style=\"font-family: SimHei; font-size: 16pt; text-indent: 2em; text-align: justify; font-weight: normal; font-style: normal; line-height: 28pt; text-decoration: normal;\">\n      <span id=\"sub-title\">一、一级标题</span>\n    </div>\n    <div class=\"sub-title-two\" style=\"&#10;        font-family: 楷体_GB2312;&#10;        font-size: 16pt;&#10;        text-indent: 2em;&#10;        text-align: left;&#10;        font-weight: bold;&#10;        font-style: normal;&#10;        line-height: 28pt;&#10;        text-decoration: normal;&#10;      ; display: block\" data-mce-style=\"font-family: KaiTi; font-size: 16pt; text-indent: 2em; text-align: justify; font-weight: bold; font-style: normal; line-height: 28pt; text-decoration: normal;\">\n      （一）二级标题\n    </div>\n    <div class=\"main-text\" style=\"&#10;        font-family: 仿宋_GB2312;&#10;        font-size: 16pt;&#10;        text-indent: 2em;&#10;        text-align: left;&#10;        font-weight: normal;&#10;        font-style: normal;&#10;        line-height: 28pt;&#10;        text-decoration: normal;&#10;      ; display: block\" data-mce-style=\"font-family: FangSong; font-size: 16pt; text-indent: 2em; text-align: justify; font-weight: normal; font-style: normal; line-height: 28pt; text-decoration: normal;\">\n      正文内容正文内容正文内容正文内容：正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容，正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容。\n    </div>\n    <div class=\"sub-title-three\" style=\"&#10;        font-family: 仿宋_GB2312;&#10;        font-size: 16pt;&#10;        text-indent: 2em;&#10;        text-align: left;&#10;        font-weight: bold;&#10;        font-style: normal;&#10;        line-height: 28pt;&#10;        text-decoration: normal;&#10;      ; display: block\" data-mce-style=\"font-family: KaiTi; font-size: 16pt; text-indent: 2em; text-align: justify; font-weight: bold; font-style: normal; line-height: 28pt; text-decoration: normal;\">\n      1、三级标题\n    </div>\n    <div class=\"main-text\" style=\"&#10;        font-family: 仿宋_GB2312;&#10;        font-size: 16pt;&#10;        text-indent: 2em;&#10;        text-align: left;&#10;        font-weight: normal;&#10;        font-style: normal;&#10;        line-height: 28pt;&#10;        text-decoration: normal;&#10;      ; display: block\" data-mce-style=\"font-family: FangSong; font-size: 16pt; text-indent: 2em; text-align: justify; font-weight: normal; font-style: normal; line-height: 28pt; text-decoration: normal;\">\n      正文内容正文内容正文内容正文内容：正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容，正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容。\n    </div>\n    <div class=\"sub-title-four\" style=\"&#10;        font-family: 仿宋_GB2312;&#10;        font-size: 16pt;&#10;        text-indent: 2em;&#10;        text-align: left;&#10;        font-weight: bold;&#10;        font-style: normal;&#10;        line-height: 28pt;&#10;        text-decoration: normal;&#10;      ; display: block\" data-mce-style=\"font-family: KaiTi; font-size: 16pt; text-indent: 2em; text-align: justify; font-weight: bold; font-style: normal; line-height: 28pt; text-decoration: normal;\">\n      （1）四级标题\n    </div>\n    <div class=\"main-text\" style=\"&#10;        font-family: 仿宋_GB2312;&#10;        font-size: 16pt;&#10;        text-indent: 2em;&#10;        text-align: left;&#10;        font-weight: normal;&#10;        font-style: normal;&#10;        line-height: 28pt;&#10;        text-decoration: normal;&#10;      ; display: block\" data-mce-style=\"font-family: FangSong; font-size: 16pt; text-indent: 2em; text-align: justify; font-weight: normal; font-style: normal; line-height: 28pt; text-decoration: normal;\">\n      正文内容正文内容正文内容正文内容：正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容，正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容。\n    </div>\n    <div><br /><br /><br /></div>\n    <div class=\"sign-style\" style=\"font-size: 16pt; font-family: 仿宋_GB2312; text-align: right; line-height: 28pt; font-weight: normal; font-style: normal; text-decoration: normal; display: block\">\n      <div>\n        <span>××××办公厅</span>\n      </div>\n      <div>\n        <span>（加盖公章）</span>\n      </div>\n      <div>\n        <span>××××年×月×日</span>\n      </div>\n    </div>\n    <div><br /></div>\n    </body>",
+    "headContent": "<div class=\"bt_mb_header\"><table style=\"width: 100%\"><tbody><tr><td style=\"padding: 0; font-family: 黑体; font-size: 16pt\">000001</td></tr><tr><td style=\"padding: 0; font-family: 黑体; font-size: 16pt\">特急</td></tr><tr><td style=\"padding: 0; line-height: 28pt\">&nbsp;</td></tr><tr><td style=\"padding: 0; line-height: 28pt\">&nbsp;</td></tr><tr><td style=\"padding-left: 16pt;color: #ff0000;font-size: 44pt;line-height: 46pt;text-align:justify;text-align-last: justify;font-family: 小标宋;\">\n          <strong>发文机关标志</strong>\n        </td>\n        <td\n          style=\"box-sizing:content-box;padding: 0;color: #ff0000;font-size: 44pt;line-height:46pt;text-align: left;font-family: 小标宋;width:92pt;padding-right:16pt\"\n          rowspan=\"1\"\n        >\n          <strong>文件</strong>\n        </td>\n      </tr></tbody></table><table style=\"width: 100%\"><tbody><tr><td style=\"padding: 0;\">&nbsp;</td></tr><tr><td style=\"padding: 0\">&nbsp;</td></tr><tr style=\"border-bottom: 3pt solid #ff0000;\"><td style=\"text-indent: 1em;font-family: 仿宋_GB2312;text-align: left;padding: 0;font-size: 16pt;\" colspan='0'>发文机关代字〔20××〕10号</td><td style=\"text-indent: 1em;font-family: 仿宋_GB2312;text-align: right;padding: 0;width: 192pt;font-size: 16pt;\" colspan='0'><span style=\"padding-right:1em\">签发人：××××</span></td></tr></tbody></table></div>",
+    "footerContent": "<div class=\"bt_mb_footer\"><table style=\"width: 100%\" ><tbody><tr>\n          <td\n            style=\"padding-left: 1em;padding-right: 1em;font-family: 仿宋_GB2312;color: #000000;font-size: 14pt;line-height: 28pt;border-top: 3pt solid #000000;border-bottom: 2pt solid #000000;\"\n            colspan=\"2\"\n          >\n            主送：机关一、机关二、机关三、机关四、机关五、机关六、机关七<br />\n            <span>抄送：机关一、机关二、机关三、机关四、机关五、机关六、机关七</span>\n          </td>\n        </tr><tr>\n          <td style=\"padding-left: 1em;font-family: 仿宋_GB2312;color: #000000;font-size: 14pt;line-height: 28pt;border-bottom: 3pt solid #000000;\">\n            印发机关：\n          </td>\n          <td style=\"padding-right: 1em;font-family: 仿宋_GB2312;color: #000000;font-size: 14pt;line-height: 28pt;text-align: right;border-bottom: 3pt solid #000000;\">\n            <span> ××××年××月××日印发</span>\n          </td>\n        </tr></tbody></table></div><div><br /><br /></div>",
+    "headConfig": {
+      "isFile": true,
+      "enabled": true,
+      "semicolon": true,
+      "urgency": true,
+      "issuingAgencyList": [
+        "××××"
+      ],
+      "issueNumber": true,
+      "issueNumberContent": "发文机关代字〔××××〕10号",
+      "issueRefAlign": "center",
+      "issuer": false,
+      "separatorLine": true
+    },
+    "signConfig":{
+      "enabled": true,
+      "signNum":1,
+      "signEnable":true,
+      "signContent":"××××办公厅",
+      "sealEnable":true,
+      "sealContent":"（加盖公章）",
+      "sealDateEnable":true,
+      "sealDateContent":"××××年××月××日"
+   },
+    "footerConfig": {
+      "enabled": true,
+      "mainOffice": true,
+      "mainOfficeContent":"分送：机关一、机关二、机关三、机关四、机关五、机关六",
+      "copyOffice": false,
+      "issueOffice": true,
+      "issueDate": true
+    },
+    "titleStyle": {
+      "fontFamily": "方正小标宋简体",
+      "fontSize": "22pt",
+      "textAlign": "center",
+      "fontWeight": false,
+      "fontStyle": false,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "textStyle": {
+      "fontFamily": "仿宋_GB2312",
+      "fontSize": "16pt",
+      "textAlign": "left",
+      "fontWeight": false,
+      "fontStyle": false,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "mainTitleStyle": {
+      "fontFamily": "方正小标宋简体",
+      "fontSize": "22pt",
+      "textAlign": "center",
+      "fontWeight": false,
+      "fontStyle": true,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "subTitleStyle": {
+      "fontFamily": "方正小标宋简体",
+      "fontSize": "22pt",
+      "textAlign": "center",
+      "fontWeight": false,
+      "fontStyle": true,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "ontLevelTitleStyle": {
+      "fontFamily": "黑体",
+      "fontSize": "16pt",
+      "textAlign": "left",
+      "fontWeight": false,
+      "fontStyle": true,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "twoLevelTitleStyle": {
+      "fontFamily": "楷体_GB2312",
+      "fontSize": "16pt",
+      "textAlign": "left",
+      "fontWeight": true,
+      "fontStyle": false,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "threeLevelTitleStyle": {
+      "fontFamily": "仿宋_GB2312",
+      "fontSize": "16pt",
+      "textAlign": "left",
+      "fontWeight": true,
+      "fontStyle": false,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "fourLevelTitleStyle": {
+      "fontFamily": "仿宋_GB2312",
+      "fontSize": "16pt",
+      "textAlign": "left",
+      "fontWeight": false,
+      "fontStyle": false,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "signStyle": {
+      "fontFamily": "仿宋_GB2312",
+      "fontSize": "16pt",
+      "textAlign": "right",
+      "fontWeight": false,
+      "fontStyle": false,
+      "textDecoration": false,
+      "lineHeight": "28pt",
+      "display": true,
+      "italic": false
+    },
+    "title": "<body xmlns=\"http://www.w3.org/1999/xhtml\"><div><br /><br /></div><div class=\"main-title\" style=\"font-family: 小标宋; font-size: 22pt; text-align: center; font-weight: normal; font-style: normal; line-height: 28pt; text-decoration: normal;; display: block\"><span>主体部分标题</span></div><div><br /></div></body>"
+  }

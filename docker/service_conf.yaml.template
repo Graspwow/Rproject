@@ -1,0 +1,74 @@
+ragflow:
+  server_name: chainlink-rag
+  host: ${RAGFLOW_HOST:-0.0.0.0}
+  http_port: 9380
+mysql:
+  name: '${MYSQL_DBNAME:-chainlink}'
+  user: '${MYSQL_USER:-root}'
+  password: '${MYSQL_PASSWORD:-chainlink}'
+  host: '${MYSQL_HOST:-mysql}'
+  port: 3306
+  max_connections: 100
+  stale_timeout: 30
+minio:
+  user: '${MINIO_USER:-chainlink}'
+  password: '${MINIO_PASSWORD:-chainlink}'
+  host: '${MINIO_HOST:-minio}:9000'
+es:
+  hosts: 'http://${ES_HOST:-es01}:9200'
+  username: '${ES_USER:-elastic}'
+  password: '${ELASTIC_PASSWORD:-chainlink}'
+infinity:
+  uri: '${INFINITY_HOST:-infinity}:23817'
+  db_name: 'default_db'
+redis:
+  db: 1
+  password: '${REDIS_PASSWORD:-chainlink}'
+  host: '${REDIS_HOST:-redis}:6379'
+nacos:
+  host: '${NCOS_HOST}:8848'
+  namespace: '${NACOS_AUTH_USERNAME}'
+  username:'${NACOS_AUTH_USERNAME}'
+  password: '${NACOS_AUTH_PASSWORD}'
+
+# 解析器配置
+java_server:
+  domain: "http://chainlink-gateway:8088"
+  paser:
+    task_parallel: 8 # 解析任务的并行度
+    callback:
+      # 开发地址
+      requests:
+        task_url: '/rag/callback/getDocumentTask'
+        task_detail_url: '/rag/callback/getTaskById'
+        task_process_url: '/rag/callback/taskProcess'
+        task_confirm_url: '/rag/callback/confirm'
+  dialog:
+    model_url: '/rag/api/queryLLM'
+    knowledge_url: '/rag/api/queryKnowledgeByIds'
+    query_dsl_url: /rag/api/queryDslByAppIdAndConvId
+    update_dsl_url: /rag/api/updateDslByConversionId
+  file_conf:
+    upload_url: /km/file/sysFile/uploadNew
+
+# 服务器监控插入数据库配置
+server_monitor:
+  host: '135.0.123.80'
+  port: '3306'
+  user: 'user08'
+  password: 'User0804191446'
+  db: 'xingtu_rag_dev'
+  db_table: 'mon_monitor_gpu'
+  collect_interval: 30
+
+tts_model:
+  base_url: http://135.31.67.154:7182
+  uri: /v2/audio/speech
+
+llm_model:
+  default_model: Qwen2.5-32B-Instruct-GPTQ-Int8
+
+license:
+  mac: '02:00:00:00:00:00'
+  date: 20250531
+  file_path: ./conf/License.dat

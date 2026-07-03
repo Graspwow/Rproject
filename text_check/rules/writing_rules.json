@@ -1,0 +1,11 @@
+[
+  {
+    "extraction_class": "行文规则不当",
+    "extraction_text": "示例行文错误文本",
+    "error_group": "行文错误",
+    "error_label": "行文规则",
+    "explanation": "行文规则不符合公文写作要求",
+    "correction_text": "修正后的行文",
+    "description": "行文规则类错误"
+  }
+]
